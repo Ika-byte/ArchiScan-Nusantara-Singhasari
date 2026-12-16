@@ -1,0 +1,21 @@
+# Lingkungan Virtual Python
+venv/
+.venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# File sementara sistem & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Gambar hasil upload & gradcam sementara saat testing lokal
+static/uploads/*
+!static/uploads/.gitkeep
+static/gradcam/*
+!static/gradcam/.gitkeep
