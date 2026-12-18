@@ -1,82 +1,39 @@
-# 🧠 Image Classification with ResNet50 (Keras 3)
+import keras
+import numpy as np
+from keras.preprocessing import image
+from keras.applications.resnet50 import preprocess_input
 
-## 📋 Table of Contents
-- [Overview](#overview)
-- [Dataset](#dataset)
-- [Models Architecture](#models-architecture)
-- [Performance Comparison](#performance-comparison)
-- [Key Features](#key-features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Results & Analysis](#results--analysis)
-- [Live Demo](#live-demo)
-- [Project Structure](#project-structure)
-- [Technologies Used](#technologies-used)
-- [Contributors](#contributors)
+# 1. Load model yang sudah disimpan
+# Ganti 'model_anda.keras' dengan nama file model Anda
+model = keras.models.load_model('model_anda.keras')
 
----
+# 2. Daftar path gambar uji yang ingin diprediksi
+img_paths = [
+    'gambar_1.jpg',
+    'gambar_2.jpg',
+    'gambar_3.jpg',
+]
 
-## Overview
-Proyek ini merupakan implementasi *Deep Learning* untuk tugas **Klasifikasi Citra (Image Classification) 3 Kelas** menggunakan pendekatan *Transfer Learning* dengan arsitektur **ResNet50**. Model dibangun dan disimpan menggunakan **Keras versi 3.15.1** (disimpan pada `2026-12-16`) dengan format fungsional (`keras.src.models.functional`).
+# 3. Label kelas (sesuaikan dengan urutan saat training)
+class_names = ['Kelas_0', 'Kelas_1', 'Kelas_2']
 
----
+# 4. Proses prediksi untuk setiap gambar
+for img_path in img_paths:
+  # Resize gambar ke 224x224 sesuai input layer ResNet50
+  img = image.load_img(img_path, target_size=(224, 224))
+  img_array = image.img_to_array(img)
+  img_array = np.expand_dims(img_array, axis=0)
 
-## Dataset
-- **Nama Dataset:** `[Isi Nama Dataset, misal: Rice Leaf Disease / Skin Cancer / dll.]`
-- **Jumlah Kelas:** 3 Kelas (`dense_1` output units: 3)[cite: 5]
-  - Kelas 0: `[Nama Kelas 0]`
-  - Kelas 1: `[Nama Kelas 1]`
-  - Kelas 2: `[Nama Kelas 2]`
-- **Ukuran Input Gambar:** `224 x 224 x 3` (RGB)[cite: 5]
-- **Pembagian Data:** `[misal: 80% Training / 10% Validation / 10% Testing]`
-- **Preprocessing:** Normalisasi/centering sesuai standar ResNet50 (Caffe style BGR channel reordering & zero-centering dengan nilai mean `[103.939, 116.779, 123.680]`)[cite: 5].
+  # Lakukan preprocessing (jangan lupa jika di dalam model sudah ada layer add/BGR,
+  # pastikan tidak terjadi double preprocessing)
+  # img_array = preprocess_input(img_array) # <-- Hapus komentar jika diperlukan
 
----
+  # Prediksi
+  predictions = model.predict(img_array)
+  predicted_class = np.argmax(predictions[0])
+  confidence = np.max(predictions[0]) * 100
 
-## Models Architecture
-Model menggunakan **ResNet50** sebagai *backbone* (seluruh layer konvolusi pada base model dibekukan / `trainable: false`) yang dihubungkan dengan *custom classification head* di bagian akhir (`trainable: true`)[cite: 5]:
-
-| Layer | Konfigurasi / Output Shape | Keterangan |
-| :--- | :--- | :--- |
-| **InputLayer** | `(None, 224, 224, 3)` | Input gambar `float32` |
-| **Preprocessing** | `GetItem` + `Stack` + `Add` | Konversi RGB ke BGR & pengurangan mean ImageNet |
-| **ResNet50 Backbone** | `conv1` s.d. `conv5_block3_out` | *Frozen* (`trainable: false`) |
-| **GlobalAveragePooling2D** | `(None, 2048)` | Mereduksi dimensi spasial menjadi vektor 1D |
-| **BatchNormalization** | `(None, 2048)` | Menstabilkan distribusi aktivasi (`momentum=0.99`, `eps=0.001`) |
-| **Dense** | `(None, 256)` | Aktivasi `ReLU` |
-| **Dropout** | `rate = 0.3` | Regularisasi untuk mencegah *overfitting* |
-| **Dense (Output)** | `(None, 3)` | Aktivasi `Softmax` untuk klasifikasi 3 kelas |
-
-**Konfigurasi Training (Compile Config):**
-- **Optimizer:** `Adam` (`learning_rate = 0.001`, `beta_1 = 0.9`, `beta_2 = 0.999`, `epsilon = 1e-07`)[cite: 5]
-- **Loss Function:** `categorical_crossentropy`[cite: 5]
-- **Metrics:** `accuracy`[cite: 5]
-- **JIT Compile:** `True`[cite: 5]
-
----
-
-## Performance Comparison
-Berikut adalah perbandingan performa model ResNet50 dengan model pembanding lainnya (jika ada):
-
-| Model | Accuracy | Precision | Recall | F1-Score | Val Loss |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **ResNet50 (This Model)** | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| `[Model Pembanding 1]` | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| `[Model Pembanding 2]` | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-
----
-
-## Key Features
-- **Transfer Learning Efisien:** Memanfaatkan bobot *pre-trained* ResNet50 yang dibekukan untuk ekstraksi fitur yang kuat[cite: 5].
-- **Built-in Preprocessing:** Proses konversi channel dan normalisasi mean sudah tertanam langsung di dalam *graph* model (`input_layer` → `get_item` → `stack` → `add`)[cite: 5].
-- **Regularisasi Ganda:** Menggunakan kombinasi `BatchNormalization` dan `Dropout (0.3)` pada *classification head* untuk menjaga generalisasi model[cite: 5].
-- **Kompatibel dengan Keras 3:** Disimpan dalam format modern Keras (`config.json`, `metadata.json`, `model.weights.h5`)[cite: 5].
-
----
-
-## Installation
-
-1. **Clone repository ini:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)[username]/[nama-repo].git
-   cd [nama-repo]
+  print(
+      f'Gambar: {img_path} -> Prediksi: {class_names[predicted_class]}'
+      f' ({confidence:.2f}%)'
+  )
