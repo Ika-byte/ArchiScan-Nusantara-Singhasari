@@ -1,82 +1,65 @@
-# 🧠 Image Classification with ResNet50 (Keras 3)
+# 🏛️ ArchiScan Nusantara
 
-## 📋 Table of Contents
-- [Overview](#overview)
-- [Dataset](#dataset)
-- [Models Architecture](#models-architecture)
-- [Performance Comparison](#performance-comparison)
-- [Key Features](#key-features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Results & Analysis](#results--analysis)
-- [Live Demo](#live-demo)
-- [Project Structure](#project-structure)
-- [Technologies Used](#technologies-used)
-- [Contributors](#contributors)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://archiscan-nusantara.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-Deep%20Learning-orange.svg)
+![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red.svg)
+
+**ArchiScan Nusantara** adalah aplikasi web berbasis *Deep Learning* untuk mengidentifikasi dan mengklasifikasikan citra arsitektur tradisional / bangunan bersejarah Nusantara menggunakan perbandingan dua arsitektur *Convolutional Neural Network* (CNN) berbasis *Transfer Learning*: **ResNet50** dan **InceptionV3**.
+
+🌐 **Live Demo:** [https://archiscan-nusantara.streamlit.app/](https://archiscan-nusantara.streamlit.app/)
 
 ---
 
-## Overview
-Proyek ini merupakan implementasi *Deep Learning* untuk tugas **Klasifikasi Citra (Image Classification) 3 Kelas** menggunakan pendekatan *Transfer Learning* dengan arsitektur **ResNet50**. Model dibangun dan disimpan menggunakan **Keras versi 3.15.1** (disimpan pada `2026-12-16`) dengan format fungsional (`keras.src.models.functional`).
+## 📋 Daftar Isi
+1. [Deskripsi Proyek](#-deskripsi-proyek)
+2. [Sumber Dataset & Pra-pemrosesan](#-sumber-dataset--pra-pemrosesan)
+3. [Struktur Repositori](#-struktur-repositori)
+4. [Deskripsi Model](#-deskripsi-model)
+5. [Hasil & Analisis Perbandingan Model](#-hasil--analisis-perbandingan-model)
+6. [Fitur Utama Aplikasi](#-fitur-utama-aplikasi)
+7. [Panduan Instalasi & Menjalankan Secara Lokal](#-panduan-instalasi--menjalankan-secara-lokal)
+8. [Tim Pengembang](#-tim-pengembang)
 
 ---
 
-## Dataset
-- **Nama Dataset:** `[Isi Nama Dataset, misal: Rice Leaf Disease / Skin Cancer / dll.]`
-- **Jumlah Kelas:** 3 Kelas (`dense_1` output units: 3)[cite: 5]
-  - Kelas 0: `[Nama Kelas 0]`
-  - Kelas 1: `[Nama Kelas 1]`
-  - Kelas 2: `[Nama Kelas 2]`
-- **Ukuran Input Gambar:** `224 x 224 x 3` (RGB)[cite: 5]
-- **Pembagian Data:** `[misal: 80% Training / 10% Validation / 10% Testing]`
-- **Preprocessing:** Normalisasi/centering sesuai standar ResNet50 (Caffe style BGR channel reordering & zero-centering dengan nilai mean `[103.939, 116.779, 123.680]`)[cite: 5].
+## 📖 Deskripsi Proyek
+
+### Latar Belakang
+Indonesia memiliki kekayaan arsitektur tradisional dan warisan budaya yang sangat beragam di berbagai daerah. Namun, identifikasi manual terhadap jenis atau gaya arsitektur tersebut sering kali membutuhkan pengetahuan khusus.
+
+### Tujuan Pengembangan
+Proyek ini dibuat untuk memenuhi **Ujian Akhir Praktikum (UAP) Machine Learning — Laboratorium Informatika, Universitas Muhammadiyah Malang (UMM)** dengan tujuan:
+- Menerapkan dan membandingkan performa minimal dua model *Deep Learning* pada data citra.
+- Menyediakan antarmuka web yang interaktif, responsif, dan mudah digunakan untuk melakukan prediksi citra secara *real-time*.
+- Mendukung pelestarian dan edukasi terkait arsitektur Nusantara melalui pemanfaatan kecerdasan buatan.
 
 ---
 
-## Models Architecture
-Model menggunakan **ResNet50** sebagai *backbone* (seluruh layer konvolusi pada base model dibekukan / `trainable: false`) yang dihubungkan dengan *custom classification head* di bagian akhir (`trainable: true`)[cite: 5]:
+## 📊 Sumber Dataset & Pra-pemrosesan
 
-| Layer | Konfigurasi / Output Shape | Keterangan |
-| :--- | :--- | :--- |
-| **InputLayer** | `(None, 224, 224, 3)` | Input gambar `float32` |
-| **Preprocessing** | `GetItem` + `Stack` + `Add` | Konversi RGB ke BGR & pengurangan mean ImageNet |
-| **ResNet50 Backbone** | `conv1` s.d. `conv5_block3_out` | *Frozen* (`trainable: false`) |
-| **GlobalAveragePooling2D** | `(None, 2048)` | Mereduksi dimensi spasial menjadi vektor 1D |
-| **BatchNormalization** | `(None, 2048)` | Menstabilkan distribusi aktivasi (`momentum=0.99`, `eps=0.001`) |
-| **Dense** | `(None, 256)` | Aktivasi `ReLU` |
-| **Dropout** | `rate = 0.3` | Regularisasi untuk mencegah *overfitting* |
-| **Dense (Output)** | `(None, 3)` | Aktivasi `Softmax` untuk klasifikasi 3 kelas |
-
-**Konfigurasi Training (Compile Config):**
-- **Optimizer:** `Adam` (`learning_rate = 0.001`, `beta_1 = 0.9`, `beta_2 = 0.999`, `epsilon = 1e-07`)[cite: 5]
-- **Loss Function:** `categorical_crossentropy`[cite: 5]
-- **Metrics:** `accuracy`[cite: 5]
-- **JIT Compile:** `True`[cite: 5]
+- **Sumber Dataset:** `[Isi sumber dataset Anda, misal: Kaggle / Roboflow / HuggingFace — cantumkan tautannya]`
+- **Jenis Data:** Citra (Image Data)
+- **Jumlah Kelas (3 Kelas Target):**
+  1. `[Nama Kelas 1]`
+  2. `[Nama Kelas 2]`
+  3. `[Nama Kelas 3]`
+- **Total Data:** `[Isi jumlah total citra, misal: 5.000 gambar (asli + augmentasi dengan rasio maksimal 1:4)]`
+- **Tahapan Pra-pemrosesan:**
+  - Penyesuaian ukuran citra (*resizing*) sesuai kebutuhan input masing-masing model (`224x224` untuk ResNet50 dan `[299x299 / 224x224]` untuk InceptionV3).
+  - Normalisasi / *preprocessing* bawaan arsitektur model.
+  - Augmentasi data untuk meningkatkan variasi data latih dan mencegah *overfitting*.
 
 ---
 
-## Performance Comparison
-Berikut adalah perbandingan performa model ResNet50 dengan model pembanding lainnya (jika ada):
+## 📁 Struktur Repositori
 
-| Model | Accuracy | Precision | Recall | F1-Score | Val Loss |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **ResNet50 (This Model)** | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| `[Model Pembanding 1]` | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| `[Model Pembanding 2]` | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-
----
-
-## Key Features
-- **Transfer Learning Efisien:** Memanfaatkan bobot *pre-trained* ResNet50 yang dibekukan untuk ekstraksi fitur yang kuat[cite: 5].
-- **Built-in Preprocessing:** Proses konversi channel dan normalisasi mean sudah tertanam langsung di dalam *graph* model (`input_layer` → `get_item` → `stack` → `add`)[cite: 5].
-- **Regularisasi Ganda:** Menggunakan kombinasi `BatchNormalization` dan `Dropout (0.3)` pada *classification head* untuk menjaga generalisasi model[cite: 5].
-- **Kompatibel dengan Keras 3:** Disimpan dalam format modern Keras (`config.json`, `metadata.json`, `model.weights.h5`)[cite: 5].
-
----
-
-## Installation
-
-1. **Clone repository ini:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)[username]/[nama-repo].git
-   cd [nama-repo]
+```text
+ArchiScan-Nusantara-Web/
+├── .gitattributes
+├── .gitignore
+├── app.py                      # File utama aplikasi web Streamlit
+├── model_inceptionv3.keras     # Model hasil pelatihan arsitektur InceptionV3
+├── model_resnet50.keras        # Model hasil pelatihan arsitektur ResNet50
+├── README.md                   # Dokumentasi proyek
+└── requirements.txt            # Daftar dependensi library Python
