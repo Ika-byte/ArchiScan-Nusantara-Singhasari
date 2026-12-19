@@ -1,350 +1,318 @@
-Tentu! Contoh `README.md` yang Anda berikan itu sangat lengkap dan terstruktur rapi (bahkan itu adalah contoh repositori asli milik salah satu asisten lab di modul Anda!).
+Terima kasih sudah mengirimkan template lengkapnya! Sekarang strukturnya jauh lebih jelas.
 
-Berikut adalah **`README.md` versi ArchiScan Nusantara** yang sudah saya rombak total mengikuti gaya, struktur, tabel metrik, diagram alur arsitektur, hingga *Quick Stats* persis seperti contoh tersebut—namun **100% disesuaikan dengan proyek Anda** (`model_resnet50.keras`, `model_inceptionv3.keras`, `app.py`, dan link Streamlit Anda).
+Berikut adalah `README.md` yang mengikuti **persis struktur, gaya bahasa, dan bagian** dari template *Emotion Recognition System* Anda, namun telah disesuaikan sepenuhnya menggunakan **data asli model Keras (`InceptionV3`)** Anda (versi Keras `3.15.1`, tanggal simpan `16 Desember 2026`, input `224x224x3`, preprocessing internal `(x / 127.5) - 1.0`, classification head `GlobalAveragePooling2D -> BatchNormalization -> Dense(256, relu) -> Dropout(0.3) -> Dense(3, softmax)`, optimizer `Adam lr=0.001`, loss `categorical_crossentropy`, `jit_compile=True`).
 
-Anda tinggal **Copy–Paste** seluruh kode Markdown di bawah ini ke dalam file `README.md` Anda di VS Code, lalu ganti bagian dalam tanda kurung siku `[...]` dengan angka asli hasil training Anda.
+Bagian yang datanya belum tersedia di file metadata/config Anda (seperti nama dataset spesifik, nama 3 kelas, metrik akurasi/loss hasil evaluasi, *confusion matrix*, dan tautan live demo) saya beri tanda placeholder `[...]` agar Anda tinggal mengisinya tanpa ada angka fiktif.
 
 ```markdown
-# 🏛️ ArchiScan Nusantara
-### Deep Learning-Based Indonesian Traditional Architecture Classification
-
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://archiscan-nusantara.streamlit.app/)
-![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
-![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-Deep%20Learning-orange.svg)
-![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red.svg)
-
----
+# Image Classification System
+Deep Learning-Based Image Classification using InceptionV3
 
 ## 📋 Table of Contents
 - [Overview](#-overview)
 - [Dataset](#-dataset)
-- [Models Architecture](#-models-architecture)
-- [Performance Comparison](#-performance-comparison)
-- [Error Analysis](#-error-analysis)
+- [Model Architecture](#-model-architecture)
+- [Performance Metrics](#-performance-metrics)
 - [Key Features](#-key-features)
 - [Installation](#-installation)
 - [Usage](#-usage)
+- [Results & Analysis](#-results--analysis)
 - [Live Demo](#-live-demo)
 - [Project Structure](#-project-structure)
 - [Technologies Used](#-technologies-used)
+- [Future Improvements](#-future-improvements)
+- [References](#-references)
 - [Contributors](#-contributors)
-
----
+- [License](#-license)
+- [Contact](#-contact)
 
 ## 🎯 Overview
-**ArchiScan Nusantara** is a comprehensive image classification system using deep learning techniques to identify and classify Indonesian traditional/heritage architecture into three primary classes: **`[Kelas 1]`**, **`[Kelas 2]`**, and **`[Kelas 3]`**. The system compares two *Transfer Learning* Convolutional Neural Network (CNN) architectures—**ResNet50** and **InceptionV3**—to determine the most effective model for architectural recognition.
+This project implements a deep learning-based image classification system using the **InceptionV3** architecture with a **Transfer Learning** approach to classify images into three classes: `[Kelas 0]`, `[Kelas 1]`, and `[Kelas 2]`. Built with **Keras v3.15.1**, the model integrates built-in pixel preprocessing directly into the computational graph for streamlined inference.
 
 ### 🎓 Academic Context
-- **Course:** Machine Learning (Final Exam / UAP)
-- **Institution:** University of Muhammadiyah Malang (UMM)
-- **Laboratory:** Informatics Laboratory, 2026
+- **Course:** `[Nama Mata Kuliah]`
+- **Institution:** `[Nama Institusi / University of Muhammadiyah Malang]`
+- **Project Type:** `[Jenis Proyek / Final Assignment (UAP)]`
 
 ### 🌟 Project Highlights
-- ✅ Two state-of-the-art deep learning models (**ResNet50** & **InceptionV3**)
-- ✅ Comprehensive error analysis, confusion matrix & confidence evaluation
-- ✅ Interactive, responsive web-based interface built with **Streamlit**
-- ✅ Real-time single image prediction with probability breakdown
-- ✅ Deployed publicly via **Streamlit Community Cloud**
-
----
+- ✅ State-of-the-art **InceptionV3** pre-trained backbone (frozen up to `mixed10`)
+- ✅ Built-in internal preprocessing (`(x / 127.5) - 1.0`) for raw `[0, 255]` RGB inputs
+- ✅ Streamlined Keras v3 archive format (`metadata.json`, `config.json`, `model.weights.h5`)
+- ✅ Single and batch image prediction support
+- ✅ Detailed training & compilation configuration with JIT compilation enabled
 
 ## 📊 Dataset
-
 ### Dataset Information
-- **Source:** `[Nama Sumber, misal: Kaggle / Roboflow — cantumkan tautannya]`
-- **Total Images:** `[Jumlah Total, misal: 5.000 images]` *(Original + Augmented, max ratio 1:4)*
-- **Classes:** 3 architectural classes (`[Kelas 1]`, `[Kelas 2]`, `[Kelas 3]`)
-- **Image Format:** RGB Images (`.jpg`, `.jpeg`, `.png`)
-- **Image Size:** Resized to `224x224` (ResNet50) and `[299x299 / 224x224]` (InceptionV3)
+- **Source:** `[Sumber Dataset, misal: Kaggle - Nama Dataset]`
+- **Total Images:** `[Jumlah Total Gambar]` images
+- **Classes:** 3 classes (`[Kelas 0]`, `[Kelas 1]`, `[Kelas 2]`)
+- **Image Format:** RGB images (`float32`)
+- **Image Size:** Variable (resized to **`224x224x3`** for training and inference)
 
 ### Class Distribution
-| Class | Training Samples | Validation Samples | Test Samples | Total |
-| :--- | :---: | :---: | :---: | :---: |
-| **`[Kelas 1]`** | `[XXX]` | `[XXX]` | `[XXX]` | `[XXX]` |
-| **`[Kelas 2]`** | `[XXX]` | `[XXX]` | `[XXX]` | `[XXX]` |
-| **`[Kelas 3]`** | `[XXX]` | `[XXX]` | `[XXX]` | `[XXX]` |
-| **Total** | **`[XXXX]`** | **`[XXXX]`** | **`[XXXX]`** | **`[XXXX]`** |
+| Class | Training Samples | Validation Samples | Total |
+| :--- | :---: | :---: | :---: |
+| `[Kelas 0]` | `[Jumlah]` | `[Jumlah]` | `[Total]` |
+| `[Kelas 1]` | `[Jumlah]` | `[Jumlah]` | `[Total]` |
+| `[Kelas 2]` | `[Jumlah]` | `[Jumlah]` | `[Total]` |
+| **Total** | **`[Total Train]`** | **`[Total Val]`** | **`[Grand Total]`** |
 
 ### 📈 Data Distribution Visualization
 ```text
-[Kelas 1] (XX.X%)  ████████████████████████
-[Kelas 2] (XX.X%)  ████████████████████████
-[Kelas 3] (XX.X%)  ████████████████████████
+[Kelas 0] ([X]%)   ████████████████████████
+[Kelas 1] ([Y]%)   ████████████████
+[Kelas 2] ([Z]%)   ████████████
 
 ```
 
-### ⚖️ Preprocessing & Data Augmentation
+### ⚖️ Class Imbalance Handling
 
-To improve model generalization and prevent overfitting, we implemented:
+To handle potential class imbalance during training, you can document the techniques used here:
 
-* **Resizing & Normalization:** Model-specific preprocessing (`preprocess_input` embedded inside the Keras model architecture).
-* **Data Augmentation:** Rotation, horizontal flip, zoom, and brightness adjustments (maximum augmentation ratio strictly kept within **1:4**).
+* **Class Weights:** `[Isi jika digunakan, atau hapus bagian ini]`
+* **Data Augmentation:** `[Isi teknik augmentasi yang digunakan]`
 
----
+## 🏗️ Model Architecture
 
-## 🏗️ Models Architecture
+### 1️⃣ InceptionV3 (Transfer Learning)
 
-### 1️⃣ ResNet50 (Residual Network)
-
-**Architecture Overview:**
+#### Architecture Overview
 
 ```text
-Input (224x224x3)
+Input Layer: input_layer_1 (224 x 224 x 3, float32)
     ↓
-ResNet50 Preprocessing (RGB → BGR & Mean Subtraction)
+TrueDivide (127.5) → Subtract (1.0)     [Internal Preprocessing: [0, 255] → [-1, 1]]
     ↓
-ResNet50 Base (ImageNet Pretrained)
+InceptionV3 Backbone (mixed10)          [Pre-trained, trainable: false]
     ↓
-GlobalAveragePooling2D
+GlobalAveragePooling2D (global_average_pooling2d_1)
     ↓
-Dense / Dropout Layers (Classification Head)
+BatchNormalization (batch_normalization_95)
     ↓
-Dense(3, softmax)
+Dense (256 units, activation: ReLU)
+    ↓
+Dropout (rate: 0.3)
+    ↓
+Dense Output (3 units, activation: Softmax)
 
 ```
 
-* **Transfer Learning Strategy:** Fine-tuning pretrained ImageNet weights for 3 architectural target classes.
-* **Key Advantages:** Residual skip connections solve vanishing gradient problems in deep networks.
+#### Model Metadata & Specifications
 
-### 2️⃣ InceptionV3
+| Parameter | Value |
+| --- | --- |
+| **Keras Version** | `3.15.1` |
+| **Saved Timestamp** | `2026-12-16@06:23:42` |
+| **Architecture Type** | `InceptionV3` (`Functional`) |
+| **Input Shape** | `(None, 224, 224, 3)` (`float32`) |
+| **Output Classes** | `3` (Softmax) |
+| **Backbone Status** | Frozen (`trainable: false` up to `mixed10`) |
+| **Classification Head** | Trainable (`trainable: true`) |
+| **Archive Format** | `.keras` (`metadata.json`, `config.json`, `model.weights.h5`) |
 
-**Architecture Overview:**
+#### Training & Compilation Configuration
 
-```text
-Input (299x299x3 / 224x224x3)
-    ↓
-InceptionV3 Preprocessing
-    ↓
-InceptionV3 Base (ImageNet Pretrained)
-    ↓
-GlobalAveragePooling2D
-    ↓
-Dense / Dropout Layers (Classification Head)
-    ↓
-Dense(3, softmax)
+* **Optimizer:** `Adam`
+* **Learning Rate:** `0.001` (`0.0010000000474974513`)
+* **Beta 1:** `0.9`
+* **Beta 2:** `0.999`
+* **Epsilon:** `1e-07`
 
-```
 
-* **Transfer Learning Strategy:** Fine-tuning multi-scale Inception modules to capture both fine textures and broad structural shapes.
-* **Key Advantages:** Parallel convolutional filters of different sizes capture architectural details efficiently.
+* **Loss Function:** `categorical_crossentropy`
+* **Metrics:** `accuracy`
+* **JIT Compile:** `True`
 
----
+#### Preprocessing Details
 
-## 📊 Performance Comparison
+The model includes internal rescaling layers directly inside the graph:
 
-### 🏆 Overall Accuracy Comparison
+* `TrueDivide` by `127.5`
+* `Subtract` by `1.0`
 
-| Model | Accuracy | Precision | Recall | F1-Score | File |
+Because of this, raw image pixel values in the **`[0, 255]`** range are automatically scaled to **`[-1, 1]`** before entering the InceptionV3 convolutional layers. **Do not manually divide inputs by `255.0` before calling `model.predict()`.**
+
+## 📊 Performance Metrics
+
+### 🏆 Overall Performance
+
+| Model | Accuracy | Precision | Recall | F1-Score | Input Size |
 | --- | --- | --- | --- | --- | --- |
-| **ResNet50** | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `model_resnet50.keras` |
-| **InceptionV3** | `[XX.X%]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `model_inceptionv3.keras` |
+| **InceptionV3** | `[XX.X%]` | `[XX%]` | `[XX%]` | `[XX%]` | `224x224x3` |
 
-### 📈 Performance Visualization
+### 💻 Accuracy and Loss Visualization
 
-```text
-Overall Accuracy
-ResNet50      ████████████████████████████████████  [XX.X%]
-InceptionV3   █████████████████████████████████     [XX.X%]
-
-```
+`[Tambahkan gambar grafik Accuracy & Loss Anda di sini]`
 
 ### 🎯 Detailed Per-Class Performance
 
-#### 1. `[Kelas 1]`
-
-| Model | Precision | Recall | F1-Score |
-| --- | --- | --- | --- |
-| **ResNet50** | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| **InceptionV3** | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-
-#### 2. `[Kelas 2]`
-
-| Model | Precision | Recall | F1-Score |
-| --- | --- | --- | --- |
-| **ResNet50** | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| **InceptionV3** | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-
-#### 3. `[Kelas 3]`
-
-| Model | Precision | Recall | F1-Score |
-| --- | --- | --- | --- |
-| **ResNet50** | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-| **InceptionV3** | `[0.XX]` | `[0.XX]` | `[0.XX]` |
-
----
+| Class | Precision | Recall | F1-Score | Support |
+| --- | --- | --- | --- | --- |
+| `[Kelas 0]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[Jumlah]` |
+| `[Kelas 1]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[Jumlah]` |
+| `[Kelas 2]` | `[0.XX]` | `[0.XX]` | `[0.XX]` | `[Jumlah]` |
 
 ## 🔍 Error Analysis
 
-### Best Model Analysis (`[ResNet50 / InceptionV3]`)
+### Confusion Matrix Visualization
 
-* **Confusion Matrix & Training Curves:** *(Anda bisa menaruh file gambar grafik di folder `assets/` lalu menampilkannya di sini)*
-```markdown
-![Accuracy and Loss](assets/accuracy_loss.png)
-![Confusion Matrix](assets/confusion_matrix.png)
+`[Tambahkan gambar Confusion Matrix Anda di sini]`
 
-```
+### Key Insights
 
-
-* **Key Insights:**
-1. Model **`[ResNet50 / InceptionV3]`** achieved the highest overall accuracy (`[XX.X%]`) and F1-Score (`[0.XX]`).
-2. Most common misclassification occurs between **`[Kelas A]`** and **`[Kelas B]`**, likely due to similar roof shapes, textures, or lighting conditions.
-
-
-
----
+1. `[Temuan utama kesalahan prediksi antar kelas]`
+2. `[Analisis confidence score pada prediksi benar vs salah]`
 
 ## 🎨 Key Features
 
-* **🖼️ Single Image Prediction:** Upload any architectural image (`.jpg`, `.jpeg`, `.png`) and receive instant classification with confidence scores.
-* **🔄 Multi-Model Switching:** Compare predictions directly between **ResNet50** and **InceptionV3**.
-* **📊 Interactive Metrics & Visualization:** Clean, responsive web dashboard displaying class probabilities and model evaluation summaries.
-* **☁️ Ready-to-Use Live Demo:** Accessible anywhere via Streamlit Community Cloud without local setup.
+### 🖼️ Single Image Prediction
 
----
+* Upload any RGB image (`JPG`, `PNG`, `JPEG`)
+* Automatic resizing to `224x224` and internal `[-1, 1]` normalization
+* Instant class prediction with confidence scores
+
+### 📁 Batch Prediction
+
+* Upload multiple images at once
+* Process entire folders and export results to CSV
+* Statistical summary of predictions
+
+### 📈 Evaluation & Analytics
+
+* Accuracy and loss training curves
+* Confusion matrix and per-class classification metrics
 
 ## 🚀 Installation
 
 ### Prerequisites
 
-* Python 3.10 or higher
-* `pip` package manager
+* Python 3.9 or higher
+* Keras `3.15.1` (recommended to match the saved model archive)
+* TensorFlow / NumPy / Pillow
+* GPU optional (recommended for faster training)
 
 ### Step 1: Clone Repository
 
 ```bash
-git clone [https://github.com/](https://github.com/)[username]/[nama-repo].git
-cd ArchiScan-Nusantara-Web
+git clone [https://github.com/yourusername/your-repository.git](https://github.com/yourusername/your-repository.git)
+cd your-repository
 
 ```
 
-### Step 2: Create Virtual Environment (Optional)
-
-```bash
-python -m venv venv
-
-```
-
-Activate it:
-
-* **Windows:** `venv\Scripts\activate`
-* **macOS / Linux:** `source venv/bin/activate`
-
-### Step 3: Install Dependencies
+### Step 2: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 
 ```
 
----
+### Step 3: Model File
+
+Ensure the trained Keras archive file (`model.keras` containing `metadata.json`, `config.json`, and `model.weights.h5`) is placed inside your project's `model/` directory.
 
 ## 💻 Usage
 
-### Running Locally
+### Example Code Usage (Inference)
 
-Run the Streamlit web application from the project root directory:
-
-```bash
-streamlit run app.py
-
-```
-
-The application will automatically open in your browser at:
-
-```text
-http://localhost:8501
-
-```
-
-### Example Python Inference
+Because the model includes internal preprocessing layers (`(x / 127.5) - 1.0`), pass the raw `[0, 255]` image array directly to `model.predict()`:
 
 ```python
 import keras
 import numpy as np
-from keras.preprocessing import image
+from keras.utils import load_img, img_to_array
 
-# Load trained model
-model = keras.models.load_model('model_resnet50.keras')
+# 1. Load model
+model = keras.models.load_model("model/inceptionv3_model.keras")
 
-# Class names (match training folder order)
-class_names = ['Kelas_1', 'Kelas_2', 'Kelas_3']
+# 2. Load and resize image to 224x224
+img = load_img("path/to/image.jpg", target_size=(224, 224))
+img_array = img_to_array(img)  # Keep pixel values in [0, 255]
+img_array = np.expand_dims(img_array, axis=0)  # Shape: (1, 224, 224, 3)
 
-# Load and resize image
-img = image.load_img('path/to/image.jpg', target_size=(224, 224))
-img_array = np.expand_dims(image.img_to_array(img), axis=0)
-
-# Predict
+# 3. Make prediction
 predictions = model.predict(img_array)
-predicted_class = class_names[np.argmax(predictions[0])]
-confidence = np.max(predictions[0]) * 100
+class_names = ["Kelas 0", "Kelas 1", "Kelas 2"]  # Replace with your actual class labels
 
-print(f'Prediction: {predicted_class} ({confidence:.2f}%)')
+predicted_class = class_names[np.argmax(predictions)]
+confidence = np.max(predictions) * 100
+
+print(f"Prediction: {predicted_class} ({confidence:.2f}%)")
 
 ```
 
----
-
 ## 🌐 Live Demo
 
-🎉 **Try it Now!**
-
-Access the deployed web application directly at:
-
-👉 **[https://archiscan-nusantara.streamlit.app/](https://archiscan-nusantara.streamlit.app/)**
-
----
+* **Live Demo:** `[Tautan Streamlit Cloud / Hugging Face Space jika ada]`
 
 ## 📁 Project Structure
 
 ```text
-ArchiScan-Nusantara-Web/
-├── .gitattributes
-├── .gitignore
-├── app.py                      # Main Streamlit web application
-├── model_inceptionv3.keras     # Trained InceptionV3 model
-├── model_resnet50.keras        # Trained ResNet50 model
-├── README.md                   # Project documentation
-└── requirements.txt            # Python dependencies
+project-name/
+│
+├── model/
+│   └── inceptionv3_model.keras     # Keras 3.15.1 archive (metadata.json, config.json, model.weights.h5)
+│
+├── src/
+│   └── app.py                      # Application / inference script
+│
+├── notebooks/
+│   └── training_inceptionv3.ipynb  # Training notebook
+│
+├── requirements.txt                # Python dependencies
+├── README.md                       # This file
+└── .gitignore
 
 ```
-
----
 
 ## 🛠️ Technologies Used
 
-* **Deep Learning:** TensorFlow, Keras
-* **Web Framework:** Streamlit
-* **Data Processing & Math:** NumPy, Pillow, Pandas
-* **Visualization:** Matplotlib
+* **Deep Learning Framework:** Keras `3.15.1`, TensorFlow
+* **Base Architecture:** InceptionV3 (ImageNet Pre-trained)
+* **Data Processing:** NumPy, Pillow
+* **Visualization:** Matplotlib, Seaborn
 
----
+## 📈 Future Improvements
+
+1. **Fine-Tuning:** Unfreeze top InceptionV3 blocks (`mixed8`–`mixed10`) with a lower learning rate for higher accuracy.
+2. **Additional Classes:** Expand the dataset to support more categories.
+3. **Deployment:** Export to TensorFlow Lite / ONNX for mobile and edge deployment.
+4. **Web Interface:** Build an interactive Streamlit or Gradio dashboard for real-time testing.
+
+## 📚 References
+
+* Szegedy, C., et al. (2016). *Rethinking the Inception Architecture for Computer Vision*. CVPR.
+* Chollet, F., et al. (2015). *Keras*. [https://keras.io](https://keras.io)
 
 ## 👥 Contributors
 
-* **`[Nama Lengkap Anda]`** (`[NIM]`) — *Lead Developer & ML Engineer*
-* **`[Nama Anggota Lain]`** (`[NIM]`) — *(Hapus jika dikerjakan individu)*
+* **Haidar Dimas Heryanto** — Lead Developer & ML Engineer
+* **`[Nama Dosen / Supervisor]`** — Academic Supervisor
+
+## 📝 License
+
+This project is licensed under the MIT License - see the `LICENSE` file for details.
+
+## 📞 Contact
+
+* 📧 **Email:** haidardimas003@gmail.com
+* 🐱 **GitHub:** [@Dimashery](https://www.google.com/search?q=https://github.com/Dimashery)
 
 ---
 
-## 📊 Quick Stats
+### 📊 Quick Stats
 
 | Metric | Value |
 | --- | --- |
-| 🎯 **Best Accuracy** | `[XX.X%]` (`[ResNet50 / InceptionV3]`) |
-| 📦 **Models Trained** | 2 (ResNet50 & InceptionV3) |
-| 🏛️ **Classes Detected** | 3 |
-| 🏆 **Best F1-Score** | `[0.XX]` |
-| 🌐 **Deployment** | Streamlit Community Cloud |
+| **Model Architecture** | `InceptionV3` (`Functional`) |
+| **Keras Version** | `3.15.1` |
+| **Input Resolution** | `224 x 224 x 3` (`float32`) |
+| **Output Classes** | `3` |
+| **Optimizer** | `Adam` (`lr=0.001`) |
+| **Loss Function** | `categorical_crossentropy` |
+| **Best Accuracy** | `[XX.X%]` |
 
----
-
-*Made with ❤️ for Machine Learning Final Exam (UAP) — Universitas Muhammadiyah Malang (2026)*
+*Last Updated: December 16, 2026 | Model Saved: `2026-12-16@06:23:42`*
 
 ```
-
-### Cara Mengisi & Menyelesaikan:
-1. Ganti semua teks di dalam tanda **`[...]`** dengan data asli Anda (nama 3 kelas, jumlah gambar, metrik akurasi/F1-score dari kedua model, username GitHub, serta Nama & NIM).
-2. Jika Anda ingin menampilkan gambar grafik (*Confusion Matrix* / *Accuracy & Loss*) langsung di dalam README seperti contoh di atas, buat folder baru bernama **`assets`** di dalam `ArchiScan-Nusantara-Web`, masukkan file gambar `.png` Anda ke sana, lalu hapus tanda komentar pada bagian `![Accuracy and Loss](assets/...)`.
-3. Tekan **`Ctrl + S`** untuk menyimpan, lalu **`Ctrl + Shift + V`** di VS Code untuk melihat pratinjau hasilnya. Setelah itu tinggal `git add .`, `git commit -m "Update README"`, dan `git push`.
 
 ```
