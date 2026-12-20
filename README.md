@@ -1,59 +1,75 @@
-# 🏛️ ArchiScan Nusantara
+<h1 align="center">ArchiScan Nusantara</h1>
 
-### Identifikasi Arsitektur Candi dan Situs Bersejarah Nusantara: Heritage Landmark and Era Classification
+<h3 align="center">Identifikasi Arsitektur Candi dan Situs Bersejarah Nusantara<br>Heritage Landmark and Era Classification</h3>
 
-**Klasifikasi Candi Peninggalan Kerajaan Singhasari Berbasis Deep Learning (ResNet50 & InceptionV3)**
+<p align="center">
+  Klasifikasi candi peninggalan Kerajaan Singhasari berbasis deep learning<br>
+  <b>ResNet50</b> &nbsp;·&nbsp; <b>InceptionV3</b> &nbsp;·&nbsp; <b>Grad-CAM</b>
+</p>
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://archiscan-nusantara.streamlit.app/)
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange?logo=tensorflow&logoColor=white)
-![Test Accuracy](https://img.shields.io/badge/Test%20Accuracy-100%25-brightgreen)
-![Classes](https://img.shields.io/badge/Classes-3-informational)
-![Dataset](https://img.shields.io/badge/Dataset-Roboflow-6706CE)
+<p align="center">
+  <a href="https://archiscan-nusantara.streamlit.app/"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Streamlit App"></a>
+  <a href="https://colab.research.google.com/drive/17gmdLa95yWB8nJEvIgciuUigSNJcPpuR?usp=sharing"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
+</p>
 
-| 🔗 Link | URL |
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/TensorFlow-Keras-orange?logo=tensorflow&logoColor=white" alt="TensorFlow">
+  <img src="https://img.shields.io/badge/Test%20Accuracy-100%25-brightgreen" alt="Test Accuracy">
+  <img src="https://img.shields.io/badge/Classes-3-informational" alt="Classes">
+  <img src="https://img.shields.io/badge/Dataset-Roboflow-6706CE" alt="Dataset">
+</p>
+
+<br>
+
+| Tautan | URL |
 |---|---|
-| 🌐 **Live Demo (Streamlit)** | [https://archiscan-nusantara.streamlit.app/](https://archiscan-nusantara.streamlit.app/) |
-| 💻 **Repository** | [https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari) |
-| 📄 **Dokumentasi (README)** | [https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/README.md](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/README.md) |
-| 🗂️ **Sumber Dataset (Roboflow)** | [https://universe.roboflow.com/datacandi/dataset-candi/dataset/35](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35) |
+| Live Demo (Streamlit) | [https://archiscan-nusantara.streamlit.app/](https://archiscan-nusantara.streamlit.app/) |
+| Notebook (Google Colab) | [https://colab.research.google.com/drive/17gmdLa95yWB8nJEvIgciuUigSNJcPpuR](https://colab.research.google.com/drive/17gmdLa95yWB8nJEvIgciuUigSNJcPpuR?usp=sharing) |
+| Repository | [https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari) |
+| Dokumentasi (README) | [https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/README.md](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/README.md) |
+| Sumber Dataset (Roboflow) | [https://universe.roboflow.com/datacandi/dataset-candi/dataset/35](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35) |
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Overview](#-overview)
+- [Overview](#overview)
   - [Academic Context](#academic-context)
   - [Project Highlights](#project-highlights)
-- [Live Demo](#-live-demo)
-- [Dataset](#-dataset)
+- [Live Demo](#live-demo)
+  - [Application Features](#application-features)
+  - [Application Preview](#application-preview)
+- [Dataset](#dataset)
   - [Dataset Information](#dataset-information)
   - [Preprocessing and Augmentation](#preprocessing-and-augmentation)
   - [Class Distribution](#class-distribution)
   - [Data Distribution Visualization](#data-distribution-visualization)
   - [Class Imbalance Handling](#class-imbalance-handling)
-- [Models Architecture](#-models-architecture)
+- [Models Architecture](#models-architecture)
   - [1. ResNet50](#1-resnet50-residual-network)
   - [2. InceptionV3](#2-inceptionv3-inception-network)
   - [Training Configuration](#training-configuration)
-- [Performance Comparison](#-performance-comparison)
+- [Performance Comparison](#performance-comparison)
   - [Overall Accuracy Comparison](#overall-accuracy-comparison)
   - [Performance Visualization](#performance-visualization)
   - [Accuracy and Loss Visualization](#accuracy-and-loss-visualization)
-- [Detailed Per-Class Performance](#-detailed-per-class-performance)
-- [Error Analysis](#-error-analysis)
+- [Detailed Per-Class Performance](#detailed-per-class-performance)
+- [Error Analysis](#error-analysis)
   - [ResNet50 (Best Model) - Detailed Analysis](#resnet50-best-model---detailed-analysis)
   - [InceptionV3 - Error Analysis](#inceptionv3---error-analysis)
-- [Project Structure](#-project-structure)
-- [How to Run](#-how-to-run)
-- [Limitations and Future Work](#-limitations-and-future-work)
-- [Author](#-author)
+- [Project Structure](#project-structure)
+- [How to Run](#how-to-run)
+- [Limitations and Future Work](#limitations-and-future-work)
+- [Author](#author)
 
 ---
 
-## 🎯 Overview
+## Overview
 
-**ArchiScan Nusantara** adalah sistem klasifikasi citra berbasis *deep learning* untuk mengidentifikasi tiga candi peninggalan **Kerajaan Singhasari** di Jawa Timur: **Candi Jago**, **Candi Kidal**, dan **Candi Singosari**. Proyek ini membandingkan dua arsitektur CNN berbasis *transfer learning*, yaitu **ResNet50** dan **InceptionV3**, lalu men-deploy hasilnya sebagai aplikasi web interaktif menggunakan **Streamlit**.
+**ArchiScan Nusantara** adalah sistem klasifikasi citra berbasis *deep learning* untuk mengidentifikasi tiga candi peninggalan **Kerajaan Singhasari** di Jawa Timur: **Candi Jago**, **Candi Kidal**, dan **Candi Singosari**.
+
+Proyek ini membandingkan dua arsitektur CNN berbasis *transfer learning*, yaitu **ResNet50** dan **InceptionV3**. Hasilnya di-deploy sebagai aplikasi web interaktif dengan **Streamlit**, dilengkapi visualisasi **Grad-CAM** (*Explainable AI*) untuk memperlihatkan area citra yang menjadi fokus model dalam mengambil keputusan.
 
 ### Academic Context
 
@@ -62,40 +78,95 @@ Proyek ini dikerjakan sebagai bagian dari mata kuliah **Machine Learning A**, Pr
 - Penerapan **transfer learning** (bobot *pre-trained* ImageNet) untuk klasifikasi citra bangunan cagar budaya
 - Perbandingan performa **ResNet50 vs InceptionV3** pada dataset dan konfigurasi training yang sama
 - **Augmentasi data** pada data latih untuk memperkaya variasi citra
-- Evaluasi menyeluruh: *classification report*, *confusion matrix*, serta kurva *accuracy* dan *loss*
+- Evaluasi menyeluruh melalui *classification report*, *confusion matrix*, serta kurva *accuracy* dan *loss*
+- Penerapan **Explainable AI (Grad-CAM)** untuk menginterpretasikan prediksi model
 - Deployment model menjadi aplikasi web yang dapat diakses publik
 
 ### Project Highlights
 
 | Aspek | Detail |
 |---|---|
-| 🎯 **Tugas** | Klasifikasi citra multi-kelas (3 kelas candi) |
-| 🧠 **Model** | ResNet50 dan InceptionV3 (transfer learning, backbone frozen) |
-| 📐 **Input** | Citra RGB 224 × 224 piksel |
-| 🗂️ **Dataset** | Roboflow Universe, 1.439 citra asli, menjadi 5.491 citra setelah augmentasi data latih |
-| 🏆 **Akurasi Test** | 100% (214 citra) untuk kedua model |
-| ⚙️ **Callback** | EarlyStopping, ReduceLROnPlateau, ModelCheckpoint |
-| 🌐 **Deployment** | Streamlit Cloud |
+| Tugas | Klasifikasi citra multi-kelas (3 kelas candi) |
+| Model | ResNet50 dan InceptionV3 (transfer learning, backbone frozen) |
+| Input | Citra RGB 224 × 224 piksel |
+| Dataset | Roboflow Universe, 1.439 citra asli, menjadi 5.491 citra setelah augmentasi data latih |
+| Akurasi Test | **100%** (214 citra) untuk kedua model |
+| Explainable AI | Grad-CAM dengan pengaturan transparansi heatmap |
+| Callback | EarlyStopping, ReduceLROnPlateau, ModelCheckpoint |
+| Deployment | Streamlit Cloud |
 
 ---
 
-## 🚀 Live Demo
+## Live Demo
 
 Coba aplikasinya langsung tanpa instalasi:
 
-### 👉 [https://archiscan-nusantara.streamlit.app/](https://archiscan-nusantara.streamlit.app/)
+<p align="center">
+  <b><a href="https://archiscan-nusantara.streamlit.app/">https://archiscan-nusantara.streamlit.app/</a></b>
+</p>
 
-Unggah foto candi, lalu sistem akan memprediksi apakah foto tersebut adalah **Candi Jago**, **Candi Kidal**, atau **Candi Singosari**.
+### Application Features
+
+| Fitur | Keterangan |
+|---|---|
+| Pilihan arsitektur | Memilih model **ResNet50** atau **InceptionV3** melalui panel samping |
+| Unggah foto | Mendukung format JPG, JPEG, dan PNG (maksimal 200 MB per file) |
+| Hasil prediksi | Menampilkan model aktif, kelas hasil prediksi, tingkat keyakinan (*confidence*), dan waktu inferensi |
+| Grad-CAM | Peta panas yang menunjukkan bagian citra yang dikenali model, dengan slider transparansi (0.10 hingga 0.80) |
+| Distribusi probabilitas | Probabilitas prediksi untuk setiap kelas candi |
+| Sekilas tentang candi | Informasi lokasi, perkiraan tahun pembangunan, dan ciri khas arsitektur |
+| Bandingkan 2 Model | Perbandingan hasil ResNet50 dan InceptionV3 pada foto yang sama |
+| Sejarah Candi dan Cara Kerja | Tab informasi tentang latar belakang candi dan alur kerja sistem |
+
+### Application Preview
+
+**Halaman utama**
+
+<p align="center">
+  <img src="app_01_beranda.png" alt="Halaman utama ArchiScan Nusantara" width="900">
+</p>
+
+<br>
+
+**Hasil klasifikasi**
+
+Contoh hasil pada model ResNet50: foto diprediksi sebagai Candi Singosari dengan keyakinan 99.34%.
+
+<p align="center">
+  <img src="app_02_hasil.png" alt="Hasil klasifikasi" width="900">
+</p>
+
+<br>
+
+**Visualisasi Grad-CAM dan distribusi probabilitas**
+
+<p align="center">
+  <img src="app_03_gradcam.png" alt="Visualisasi Grad-CAM dan distribusi probabilitas" width="900">
+</p>
+
+<p align="center">
+  <img src="app_gradcam_zoom.png" alt="Foto masukan dan visualisasi Grad-CAM" width="720">
+</p>
+
+<p align="center"><sub>Kiri: foto masukan (224 × 224). Kanan: visualisasi Grad-CAM (ResNet50).</sub></p>
+
+<br>
+
+**Informasi singkat candi**
+
+<p align="center">
+  <img src="app_04_sejarah.png" alt="Sekilas tentang candi" width="900">
+</p>
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 ### Dataset Information
 
 Dataset berasal dari **Roboflow Universe** (*Dataset Candi*, versi 35, format YOLOv8):
 
-🔗 **[https://universe.roboflow.com/datacandi/dataset-candi/dataset/35](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35)**
+**[https://universe.roboflow.com/datacandi/dataset-candi/dataset/35](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35)**
 
 | Kelas | Deskripsi |
 |---|---|
@@ -104,7 +175,7 @@ Dataset berasal dari **Roboflow Universe** (*Dataset Candi*, versi 35, format YO
 | `candi_singosari` | Candi Singosari, Singosari, Malang |
 
 | Split | Citra Asli | Setelah Augmentasi |
-|---|---|---|
+|---|---:|---:|
 | Train | 1.013 | **5.065** |
 | Validation | 212 | 212 |
 | Test | 214 | 214 |
@@ -114,7 +185,7 @@ Dataset berasal dari **Roboflow Universe** (*Dataset Candi*, versi 35, format YO
 
 ### Preprocessing and Augmentation
 
-Pipeline preprocessing dijalankan otomatis di notebook ([`Candi.ipynb`](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/Candi.ipynb)):
+Pipeline preprocessing dijalankan di notebook ([`Candi.ipynb`](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/Candi.ipynb)):
 
 1. Membaca nama kelas dari `data.yaml`
 2. Mengonversi struktur dataset menjadi folder klasifikasi `train/`, `valid/`, `test/` per kelas
@@ -122,18 +193,18 @@ Pipeline preprocessing dijalankan otomatis di notebook ([`Candi.ipynb`](https://
 4. Menyimpan dataset siap latih sebagai `dataset_ready.zip`
 
 | No | Augmentasi | Parameter |
-|---|---|---|
+|:---:|---|---|
 | 1 | Horizontal Flip | p = 1.0 |
 | 2 | Rotate | limit ±15° |
 | 3 | Random Brightness/Contrast | brightness ±0.2, contrast ±0.2 |
-| 4 | Affine (zoom + geser) | scale 0.88 – 1.12, translate 5% |
+| 4 | Affine (zoom dan geser) | scale 0.88 hingga 1.12, translate 5% |
 
 Data *validation* dan *test* **tidak diaugmentasi** agar evaluasi tetap murni.
 
 ### Class Distribution
 
 | Kelas | Train Asli | Train + Augmentasi | Validation | Test |
-|---|---|---|---|---|
+|---|---:|---:|---:|---:|
 | `candi_jago` | 381 | 1.905 | 52 | 57 |
 | `candi_kidal` | 267 | 1.335 | 90 | 102 |
 | `candi_singosari` | 365 | 1.825 | 70 | 55 |
@@ -148,13 +219,13 @@ Data *validation* dan *test* **tidak diaugmentasi** agar evaluasi tetap murni.
 ### Class Imbalance Handling
 
 - Pada data latih, `candi_jago` adalah kelas terbanyak (381 citra asli) dan `candi_kidal` paling sedikit (267 citra asli), dengan rasio sekitar **1.43 : 1**. Ini tergolong ketidakseimbangan ringan.
-- Augmentasi diterapkan **seragam (1:4) pada semua kelas**, sehingga proporsi antar kelas tetap terjaga dan tidak ada kelas yang terdominasi.
+- Augmentasi diterapkan **seragam (1:4) pada semua kelas**, sehingga proporsi antar kelas tetap terjaga.
 - Tidak digunakan *class weight* atau *resampling* tambahan.
-- Pada data test, `candi_kidal` justru kelas terbanyak (102 citra). Hasil evaluasi menunjukkan seluruh kelas tetap mencapai precision, recall, dan F1-score sebesar 1.0000, sehingga ketidakseimbangan ini **tidak berdampak** pada performa model.
+- Pada data test, `candi_kidal` justru kelas terbanyak (102 citra). Seluruh kelas tetap mencapai precision, recall, dan F1-score 1.0000, sehingga ketidakseimbangan ini **tidak berdampak** pada hasil evaluasi.
 
 ---
 
-## 🏗️ Models Architecture
+## Models Architecture
 
 Kedua model memakai pola yang sama: *backbone* **pre-trained ImageNet** yang **dibekukan (frozen)** sebagai *feature extractor*, lalu ditambah *classification head* yang dilatih dari awal. *Preprocessing* bawaan masing-masing arsitektur (`preprocess_input`) sudah tertanam di dalam model.
 
@@ -183,14 +254,14 @@ Dense(3, activation='softmax')
 - *Deep residual network* 50 lapisan dengan **skip connection** yang mengatasi masalah *vanishing gradient*
 - Efektif mengekstraksi fitur struktur batu candi secara mendalam
 - **Epoch berjalan:** 6 (dihentikan otomatis oleh EarlyStopping), bobot terbaik dari **epoch 2**
-- **File model:** `model_resnet50.keras` (±101 MB)
+- **File model:** `model_resnet50.keras` (sekitar 101 MB)
 
 ### 2. InceptionV3 (Inception Network)
 
 - Menggunakan modul **Inception** yang memproses konvolusi dengan beberapa ukuran filter sekaligus (multi-skala)
 - Efektif mengenali detail ukiran relief maupun bentuk keseluruhan bangunan dari berbagai sudut pandang
 - **Epoch berjalan:** 8 (dihentikan otomatis oleh EarlyStopping), bobot terbaik dari **epoch 4**
-- **File model:** `model_inceptionv3.keras` (±95 MB)
+- **File model:** `model_inceptionv3.keras` (sekitar 95 MB)
 
 ### Training Configuration
 
@@ -203,36 +274,40 @@ Dense(3, activation='softmax')
 | Loss function | Categorical Crossentropy |
 | Metrik | Accuracy |
 | Random seed (train) | 42 |
-| **EarlyStopping** | monitor `val_loss`, patience 4, `restore_best_weights=True` |
-| **ReduceLROnPlateau** | monitor `val_loss`, factor 0.2, patience 2, min_lr 1e-6 |
-| **ModelCheckpoint** | monitor `val_accuracy`, `save_best_only=True` |
+| EarlyStopping | monitor `val_loss`, patience 4, `restore_best_weights=True` |
+| ReduceLROnPlateau | monitor `val_loss`, factor 0.2, patience 2, min_lr 1e-6 |
+| ModelCheckpoint | monitor `val_accuracy`, `save_best_only=True` |
 
 ---
 
-## 📈 Performance Comparison
+## Performance Comparison
 
 ### Overall Accuracy Comparison
 
 Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 
 | Model | Test Accuracy | Macro Avg F1 | Weighted Avg F1 | Epoch Berjalan | Epoch Terbaik | Ukuran File |
-|---|---|---|---|---|---|---|
-| **ResNet50** 🏆 | **100.00%** | 1.0000 | 1.0000 | 6 | 2 | ±101 MB |
-| **InceptionV3** | **100.00%** | 1.0000 | 1.0000 | 8 | 4 | ±95 MB |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **ResNet50** (terbaik) | **100.00%** | 1.0000 | 1.0000 | 6 | 2 | sekitar 101 MB |
+| InceptionV3 | **100.00%** | 1.0000 | 1.0000 | 8 | 4 | sekitar 95 MB |
 
 > Kedua model menghasilkan akurasi test yang sama. **ResNet50** dipilih sebagai model terbaik karena kurvanya lebih stabil: *validation accuracy* tetap 1.0000 di seluruh epoch, sedangkan InceptionV3 sempat turun ke 0.9953 pada dua epoch terakhir.
 
 ### Performance Visualization
 
-**Confusion matrix pada data test (214 citra):**
+**Confusion matrix pada data test (214 citra)**
 
 <p align="center">
-  <img src="cm_resnet50.png" alt="Confusion Matrix ResNet50" width="400">
-  <img src="cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="400">
+  <img src="cm_resnet50.png" alt="Confusion Matrix ResNet50" width="420">
+  &nbsp;&nbsp;
+  <img src="cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="420">
 </p>
-<p align="center"><i>Kiri: ResNet50 &nbsp;|&nbsp; Kanan: InceptionV3</i></p>
 
-**Perbandingan *validation loss* per epoch (skala log):**
+<p align="center"><sub>Kiri: ResNet50 &nbsp;|&nbsp; Kanan: InceptionV3</sub></p>
+
+<br>
+
+**Perbandingan *validation loss* per epoch (skala log)**
 
 <p align="center">
   <img src="val_loss_comparison.png" alt="Perbandingan Validation Loss" width="700">
@@ -249,15 +324,17 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 | Epoch | Train Acc | Train Loss | Val Acc | Val Loss | Learning Rate |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | 0.9915 | 0.0466 | 1.0000 | 3.2e-3 | 1e-3 |
-| 2 ⭐ | 0.9986 | 0.0096 | 1.0000 | **4.9e-5** | 1e-3 |
+| **2 (terbaik)** | 0.9986 | 0.0096 | 1.0000 | **4.9e-5** | 1e-3 |
 | 3 | 0.9976 | 0.0145 | 1.0000 | 2.7e-3 | 1e-3 |
 | 4 | 0.9986 | 0.0048 | 1.0000 | 1.2e-4 | 1e-3 |
 | 5 | 0.9992 | 0.0042 | 1.0000 | 2.0e-4 | 2e-4 |
 | 6 | 0.9988 | 0.0028 | 1.0000 | 8.0e-4 | 2e-4 |
 
-⭐ = epoch dengan *val loss* terendah (bobot yang dipulihkan oleh `restore_best_weights`).
+Epoch terbaik adalah epoch dengan *val loss* terendah, yaitu bobot yang dipulihkan oleh `restore_best_weights`.
 
 **Observasi:** *Validation accuracy* stabil di 1.0000 sepanjang training dan *train loss* menurun konsisten dari 0.0466 ke 0.0028. EarlyStopping menghentikan training di epoch 6 setelah *val loss* tidak membaik selama 4 epoch berturut-turut.
+
+<br>
 
 #### InceptionV3
 
@@ -270,7 +347,7 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 | 1 | 0.9895 | 0.0410 | 1.0000 | 2.0e-3 | 1e-3 |
 | 2 | 0.9959 | 0.0260 | 1.0000 | 2.1e-4 | 1e-3 |
 | 3 | 0.9980 | 0.0104 | 1.0000 | 2.2e-4 | 1e-3 |
-| 4 ⭐ | 0.9970 | 0.0121 | 1.0000 | **1.0e-6** | 1e-3 |
+| **4 (terbaik)** | 0.9970 | 0.0121 | 1.0000 | **1.0e-6** | 1e-3 |
 | 5 | 0.9966 | 0.0267 | 1.0000 | 8.5e-4 | 1e-3 |
 | 6 | 0.9962 | 0.0223 | 1.0000 | 1.1e-5 | 1e-3 |
 | 7 | 0.9982 | 0.0102 | 0.9953 | 6.1e-3 | 2e-4 |
@@ -280,7 +357,7 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 
 ---
 
-## 🔍 Detailed Per-Class Performance
+## Detailed Per-Class Performance
 
 Hasil `classification report` pada data test (identik untuk kedua model):
 
@@ -299,7 +376,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 ### 1. Candi Jago
 
 | Metrik | ResNet50 | InceptionV3 |
-|---|---|---|
+|---|:---:|:---:|
 | Precision | 1.0000 | 1.0000 |
 | Recall | 1.0000 | 1.0000 |
 | F1-Score | 1.0000 | 1.0000 |
@@ -308,7 +385,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 ### 2. Candi Kidal
 
 | Metrik | ResNet50 | InceptionV3 |
-|---|---|---|
+|---|:---:|:---:|
 | Precision | 1.0000 | 1.0000 |
 | Recall | 1.0000 | 1.0000 |
 | F1-Score | 1.0000 | 1.0000 |
@@ -317,7 +394,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 ### 3. Candi Singosari
 
 | Metrik | ResNet50 | InceptionV3 |
-|---|---|---|
+|---|:---:|:---:|
 | Precision | 1.0000 | 1.0000 |
 | Recall | 1.0000 | 1.0000 |
 | F1-Score | 1.0000 | 1.0000 |
@@ -325,14 +402,14 @@ candi_singosari     1.0000    1.0000    1.0000        55
 
 ---
 
-## 🔎 Error Analysis
+## Error Analysis
 
 ### ResNet50 (Best Model) - Detailed Analysis
 
 #### Confusion Patterns
 
 | True Label | Predicted | Error Count | Percentage |
-|---|---|---|---|
+|---|---|:---:|:---:|
 | Candi Jago | Candi Kidal | 0 | 0% |
 | Candi Jago | Candi Singosari | 0 | 0% |
 | Candi Kidal | Candi Jago | 0 | 0% |
@@ -367,7 +444,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 |---|---|---|
 | Val Accuracy | 1.0000 di semua epoch | Stabil |
 | Val Loss | 4.9e-5 hingga 3.2e-3 | Sangat rendah, tanpa lonjakan |
-| Train Loss | 0.0466 → 0.0028 | Konvergen |
+| Train Loss | 0.0466 menjadi 0.0028 | Konvergen |
 | Gap Train vs Val Loss | Tidak melebar | Tidak ada tanda overfitting |
 | Konvergensi | EarlyStopping di epoch 6 | Efisien |
 
@@ -401,7 +478,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 #### Training Stability Analysis
 
 - *Validation accuracy* 1.0000 pada epoch 1 hingga 6, lalu turun ke **0.9953** pada epoch 7 dan 8 (1 citra salah dari 212 citra validasi)
-- *Validation loss* naik dari mendekati 0 menjadi ±0.0118 pada epoch 8, sementara *train loss* terus turun
+- *Validation loss* naik dari mendekati 0 menjadi sekitar 0.0118 pada epoch 8, sementara *train loss* terus turun
 - Kesimpulan: terdapat **indikasi awal overfitting** pada epoch akhir, yang berhasil diredam oleh `EarlyStopping` dengan `restore_best_weights=True` (bobot epoch 4 dipulihkan)
 
 #### Error Analysis Visualization
@@ -412,7 +489,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ArchiScan-Nusantara-Singhasari/
@@ -423,10 +500,15 @@ ArchiScan-Nusantara-Singhasari/
 ├── model_inceptionv3.keras     # Model InceptionV3 terlatih
 ├── cm_resnet50.png             # Confusion matrix ResNet50
 ├── cm_inceptionv3.png          # Confusion matrix InceptionV3
-├── chart_resnet50.png          # Kurva accuracy & loss ResNet50
-├── chart_inceptionv3.png       # Kurva accuracy & loss InceptionV3
+├── chart_resnet50.png          # Kurva accuracy dan loss ResNet50
+├── chart_inceptionv3.png       # Kurva accuracy dan loss InceptionV3
 ├── dataset_distribution.png    # Visualisasi distribusi dataset
 ├── val_loss_comparison.png     # Perbandingan validation loss kedua model
+├── app_01_beranda.png          # Tangkapan layar: halaman utama
+├── app_02_hasil.png            # Tangkapan layar: hasil klasifikasi
+├── app_03_gradcam.png          # Tangkapan layar: Grad-CAM dan probabilitas
+├── app_gradcam_zoom.png        # Tangkapan layar: detail Grad-CAM
+├── app_04_sejarah.png          # Tangkapan layar: informasi candi
 ├── .gitattributes
 ├── .gitignore
 └── README.md
@@ -434,7 +516,7 @@ ArchiScan-Nusantara-Singhasari/
 
 ---
 
-## ⚙️ How to Run
+## How to Run
 
 ### 1. Gunakan versi online
 
@@ -478,41 +560,49 @@ print(f"Confidence: {np.max(pred) * 100:.2f}%")
 
 ### 4. Latih ulang di Google Colab
 
-Buka [`Candi.ipynb`](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/Candi.ipynb) di Google Colab, unduh dataset dari [Roboflow](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35) dalam format **YOLOv8**, simpan di Google Drive sesuai path pada notebook, lalu jalankan semua sel.
+1. Buka notebook di Google Colab: [Open In Colab](https://colab.research.google.com/drive/17gmdLa95yWB8nJEvIgciuUigSNJcPpuR?usp=sharing)
+2. Unduh dataset dari [Roboflow](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35) dalam format **YOLOv8**
+3. Simpan dataset di Google Drive sesuai path pada notebook
+4. Jalankan semua sel secara berurutan
+
+Notebook yang sama juga tersedia di repository: [`Candi.ipynb`](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/Candi.ipynb).
 
 ---
 
-## ⚠️ Limitations and Future Work
+## Limitations and Future Work
 
-**Keterbatasan:**
+**Keterbatasan**
 
 - Akurasi 100% pada 214 citra test belum tentu mencerminkan performa di dunia nyata. Foto dengan sudut ekstrem, pencahayaan buruk, atau terhalang objek lain mungkin menghasilkan hasil berbeda. Perlu dipastikan juga tidak ada citra yang sangat mirip (*near-duplicate*) antar split dataset.
+- Pada contoh Grad-CAM di aplikasi, area dengan aktivasi tertinggi berada di langit dan latar, bukan pada bangunan candi. Model berpotensi memanfaatkan konteks latar sebagai petunjuk. Hal ini perlu dikaji lebih lanjut dengan lebih banyak sampel Grad-CAM dan foto dengan latar yang bervariasi.
 - Model hanya mengenali **3 kelas**. Foto candi lain atau objek non-candi tetap akan diklasifikasikan ke salah satu dari tiga kelas tersebut.
 - Laporan test diperoleh dari bobot terbaik di memori (`restore_best_weights`), sedangkan file `.keras` disimpan oleh `ModelCheckpoint` berdasarkan `val_accuracy` tertinggi (tercapai sejak epoch 1). Untuk konsistensi, disarankan mengevaluasi ulang file `.keras` yang di-deploy pada data test.
 
-**Pengembangan selanjutnya:**
+**Pengembangan selanjutnya**
 
 - Menambah kelas candi lain di Jawa Timur
 - Menambah kelas "bukan candi" (*unknown*) untuk menolak input di luar domain
 - Menguji model pada foto dari sumber dan kondisi yang berbeda
+- Analisis Grad-CAM yang lebih sistematis pada seluruh data test
 - Fine-tuning sebagian layer *backbone*
-- Menambahkan visualisasi *Explainable AI* (Grad-CAM) untuk menunjukkan bagian arsitektur candi yang menjadi fokus model
 
 ---
 
-## 👤 Author
+## Author
 
 **Ika Kurniati**
-NIM: 202310370311381
-Kelas: Machine Learning A
-Program Studi Informatika, Universitas Muhammadiyah Malang (UMM)
-GitHub: [@Ika-byte](https://github.com/Ika-byte)
+
+- NIM: 202310370311381
+- Kelas: Machine Learning A
+- Program Studi Informatika, Universitas Muhammadiyah Malang (UMM)
+- GitHub: [@Ika-byte](https://github.com/Ika-byte)
 
 ---
 
 <p align="center">
-  <b>🏛️ ArchiScan Nusantara</b><br>
-  <a href="https://archiscan-nusantara.streamlit.app/">Coba Demo Sekarang</a> ·
-  <a href="https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari">Repository</a> ·
+  <b>ArchiScan Nusantara</b><br>
+  <a href="https://archiscan-nusantara.streamlit.app/">Live Demo</a> &nbsp;·&nbsp;
+  <a href="https://colab.research.google.com/drive/17gmdLa95yWB8nJEvIgciuUigSNJcPpuR?usp=sharing">Google Colab</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari">Repository</a> &nbsp;·&nbsp;
   <a href="https://universe.roboflow.com/datacandi/dataset-candi/dataset/35">Dataset</a>
 </p>
