@@ -148,9 +148,7 @@ Contoh hasil pada model ResNet50: foto diprediksi sebagai Candi Singosari dengan
 
 **Informasi singkat candi**
 
-<p align="center">
-  <img src="app_04_sejarah.png" alt="Sekilas tentang candi" width="900">
-</p>
+<img width="953" height="463" alt="app_04_sejarah" src="https://github.com/user-attachments/assets/7b79f79b-d79b-4b1b-a21b-6d7d4fb5b3aa" />
 
 ---
 
