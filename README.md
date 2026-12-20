@@ -1,5 +1,3 @@
-<img width="1600" height="920" alt="val_loss_comparison" src="https://github.com/user-attachments/assets/834bf8e7-a761-406d-80dc-a89e6709cbae" />
-
 # 🏛️ ArchiScan Nusantara
 
 ### Identifikasi Arsitektur Candi dan Situs Bersejarah Nusantara: Heritage Landmark and Era Classification
