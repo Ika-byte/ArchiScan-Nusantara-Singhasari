@@ -1,6 +1,3 @@
-<img width="953" height="408" alt="app_01_beranda" src="https://github.com/user-attachments/assets/db0f75ea-a759-4bcd-afaa-81558e8a7296" />
-<h1 align="center">ArchiScan Nusantara</h1>
-
 <h3 align="center">Identifikasi Arsitektur Candi dan Situs Bersejarah Nusantara<br>Heritage Landmark and Era Classification</h3>
 
 <p align="center">
@@ -122,7 +119,9 @@ Coba aplikasinya langsung tanpa instalasi:
 ### Application Preview
 
 **Halaman utama**
-<img width="953" height="408" alt="app_01_beranda" src="https://github.com/user-attachments/assets/6e510212-6bdc-4546-9138-e815de053ae4" />
+<img width="953" height="408" alt="app_01_beranda" src="https://github.com/user-attachments/assets/db0f75ea-a759-4bcd-afaa-81558e8a7296" />
+<h1 align="center">ArchiScan Nusantara</h1>
+
 
 <br>
 
