@@ -69,13 +69,13 @@ Proyek ini dikerjakan sebagai bagian dari mata kuliah **Machine Learning A**, Pr
 
 | Aspek | Detail |
 |---|---|
-|  **Tugas** | Klasifikasi citra multi-kelas (3 kelas candi) |
-|  **Model** | ResNet50 dan InceptionV3 (transfer learning, backbone frozen) |
-|  **Input** | Citra RGB 224 × 224 piksel |
-|  **Dataset** | Roboflow Universe, 1.439 citra asli, menjadi 5.491 citra setelah augmentasi data latih |
-|  **Akurasi Test** | 100% (214 citra) untuk kedua model |
-|  **Callback** | EarlyStopping, ReduceLROnPlateau, ModelCheckpoint |
-|  **Deployment** | Streamlit Cloud |
+| 🎯 **Tugas** | Klasifikasi citra multi-kelas (3 kelas candi) |
+| 🧠 **Model** | ResNet50 dan InceptionV3 (transfer learning, backbone frozen) |
+| 📐 **Input** | Citra RGB 224 × 224 piksel |
+| 🗂️ **Dataset** | Roboflow Universe, 1.439 citra asli, menjadi 5.491 citra setelah augmentasi data latih |
+| 🏆 **Akurasi Test** | 100% (214 citra) untuk kedua model |
+| ⚙️ **Callback** | EarlyStopping, ReduceLROnPlateau, ModelCheckpoint |
+| 🌐 **Deployment** | Streamlit Cloud |
 
 ---
 
@@ -114,7 +114,7 @@ Dataset berasal dari **Roboflow Universe** (*Dataset Candi*, versi 35, format YO
 
 ### Preprocessing and Augmentation
 
-Pipeline preprocessing dijalankan otomatis di notebook ([`Candi.ipynb`](Candi.ipynb)):
+Pipeline preprocessing dijalankan otomatis di notebook ([`Candi.ipynb`](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/Candi.ipynb)):
 
 1. Membaca nama kelas dari `data.yaml`
 2. Mengonversi struktur dataset menjadi folder klasifikasi `train/`, `valid/`, `test/` per kelas
@@ -140,9 +140,10 @@ Data *validation* dan *test* **tidak diaugmentasi** agar evaluasi tetap murni.
 | **Total** | **1.013** | **5.065** | **212** | **214** |
 
 ### Data Distribution Visualization
-<img width="953" height="408" alt="image" src="https://github.com/user-attachments/assets/fb60535f-0f95-412d-babc-1eb8bea732e5" />
 
-<img width="2600" height="960" alt="dataset_distribution" src="https://github.com/user-attachments/assets/abd4461b-186c-4371-83dc-8aada46a8aae" />
+<p align="center">
+  <img src="dataset_distribution.png" alt="Distribusi Dataset" width="900">
+</p>
 
 ### Class Imbalance Handling
 
@@ -225,15 +226,16 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 
 **Confusion matrix pada data test (214 citra):**
 
-| ResNet50 | InceptionV3 |
-|]()![]()
-|:---:|
-| <img src="03_Saved_Models_and_Charts/cm_resnet50.png" alt="Confusion Matrix ResNet50" width="420"> | <img src="03_Saved_Models_and_Charts/cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="420"> |
+<p align="center">
+  <img src="cm_resnet50.png" alt="Confusion Matrix ResNet50" width="400">
+  <img src="cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="400">
+</p>
+<p align="center"><i>Kiri: ResNet50 &nbsp;|&nbsp; Kanan: InceptionV3</i></p>
 
 **Perbandingan *validation loss* per epoch (skala log):**
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/val_loss_comparison.png" alt="Perbandingan Validation Loss" width="700">
+  <img src="val_loss_comparison.png" alt="Perbandingan Validation Loss" width="700">
 </p>
 
 ### Accuracy and Loss Visualization
@@ -241,7 +243,7 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 #### ResNet50
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/chart_resnet50.png" alt="ResNet50 Accuracy and Loss" width="850">
+  <img src="chart_resnet50.png" alt="ResNet50 Accuracy and Loss" width="850">
 </p>
 
 | Epoch | Train Acc | Train Loss | Val Acc | Val Loss | Learning Rate |
@@ -258,10 +260,9 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 **Observasi:** *Validation accuracy* stabil di 1.0000 sepanjang training dan *train loss* menurun konsisten dari 0.0466 ke 0.0028. EarlyStopping menghentikan training di epoch 6 setelah *val loss* tidak membaik selama 4 epoch berturut-turut.
 
 #### InceptionV3
-<img width="1600" height="920" alt="val_loss_comparison" src="https://github.com/user-attachments/assets/c5f3f8e3-e15e-482d-a402-6ea9eb19d6ac" />
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/chart_inceptionv3.png" alt="InceptionV3 Accuracy and Loss" width="850">
+  <img src="chart_inceptionv3.png" alt="InceptionV3 Accuracy and Loss" width="850">
 </p>
 
 | Epoch | Train Acc | Train Loss | Val Acc | Val Loss | Learning Rate |
@@ -350,7 +351,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 | **candi_singosari** | 0 | 0 | 55 |
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/cm_resnet50.png" alt="Confusion Matrix ResNet50" width="500">
+  <img src="cm_resnet50.png" alt="Confusion Matrix ResNet50" width="500">
 </p>
 
 #### Key Insights
@@ -373,7 +374,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 #### Error Analysis Visualization
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/chart_resnet50.png" alt="ResNet50 Training Curves" width="850">
+  <img src="chart_resnet50.png" alt="ResNet50 Training Curves" width="850">
 </p>
 
 ---
@@ -389,7 +390,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 | **candi_singosari** | 0 | 0 | 55 |
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="500">
+  <img src="cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="500">
 </p>
 
 #### Confusion Matrix Highlights
@@ -406,7 +407,7 @@ candi_singosari     1.0000    1.0000    1.0000        55
 #### Error Analysis Visualization
 
 <p align="center">
-  <img src="03_Saved_Models_and_Charts/chart_inceptionv3.png" alt="InceptionV3 Training Curves" width="850">
+  <img src="chart_inceptionv3.png" alt="InceptionV3 Training Curves" width="850">
 </p>
 
 ---
@@ -415,18 +416,19 @@ candi_singosari     1.0000    1.0000    1.0000        55
 
 ```
 ArchiScan-Nusantara-Singhasari/
-├── Candi.ipynb                         # Notebook: preprocessing, augmentasi, training, evaluasi
-├── 03_Saved_Models_and_Charts/
-│   ├── model_resnet50.keras            # Model ResNet50 terlatih
-│   ├── model_inceptionv3.keras         # Model InceptionV3 terlatih
-│   ├── report_resnet50.txt             # Classification report ResNet50
-│   ├── report_inceptionv3.txt          # Classification report InceptionV3
-│   ├── cm_resnet50.png                 # Confusion matrix ResNet50
-│   ├── cm_inceptionv3.png              # Confusion matrix InceptionV3
-│   ├── chart_resnet50.png              # Kurva accuracy & loss ResNet50
-│   ├── chart_inceptionv3.png           # Kurva accuracy & loss InceptionV3
-│   ├── dataset_distribution.png        # Visualisasi distribusi dataset
-│   └── val_loss_comparison.png         # Perbandingan validation loss kedua model
+├── app.py                      # Aplikasi web Streamlit
+├── requirements.txt            # Daftar dependensi
+├── Candi.ipynb                 # Notebook: preprocessing, augmentasi, training, evaluasi
+├── model_resnet50.keras        # Model ResNet50 terlatih
+├── model_inceptionv3.keras     # Model InceptionV3 terlatih
+├── cm_resnet50.png             # Confusion matrix ResNet50
+├── cm_inceptionv3.png          # Confusion matrix InceptionV3
+├── chart_resnet50.png          # Kurva accuracy & loss ResNet50
+├── chart_inceptionv3.png       # Kurva accuracy & loss InceptionV3
+├── dataset_distribution.png    # Visualisasi distribusi dataset
+├── val_loss_comparison.png     # Perbandingan validation loss kedua model
+├── .gitattributes
+├── .gitignore
 └── README.md
 ```
 
@@ -438,16 +440,22 @@ ArchiScan-Nusantara-Singhasari/
 
 Buka [https://archiscan-nusantara.streamlit.app/](https://archiscan-nusantara.streamlit.app/).
 
-### 2. Jalankan model secara lokal
+### 2. Jalankan aplikasi Streamlit secara lokal
 
 ```bash
 # Clone repository
 git clone https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari.git
 cd ArchiScan-Nusantara-Singhasari
 
-# Install dependensi
-pip install tensorflow numpy pillow
+# (opsional) jika file model disimpan dengan Git LFS
+git lfs pull
+
+# Install dependensi dan jalankan aplikasi
+pip install -r requirements.txt
+streamlit run app.py
 ```
+
+### 3. Gunakan model langsung lewat Python
 
 ```python
 import numpy as np
@@ -456,7 +464,7 @@ from tensorflow.keras.preprocessing import image
 
 CLASS_NAMES = ["candi_jago", "candi_kidal", "candi_singosari"]
 
-model = keras.models.load_model("03_Saved_Models_and_Charts/model_resnet50.keras")
+model = keras.models.load_model("model_resnet50.keras")
 
 img = image.load_img("contoh_candi.jpg", target_size=(224, 224))
 x = np.expand_dims(image.img_to_array(img), axis=0)
@@ -468,9 +476,9 @@ print(f"Confidence: {np.max(pred) * 100:.2f}%")
 
 > **Catatan:** `preprocess_input` bawaan ResNet50 dan InceptionV3 sudah tertanam di dalam model, sehingga citra cukup di-resize ke 224 × 224 tanpa normalisasi tambahan.
 
-### 3. Latih ulang di Google Colab
+### 4. Latih ulang di Google Colab
 
-Buka [`Candi.ipynb`](Candi.ipynb) di Google Colab, unduh dataset dari [Roboflow](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35) dalam format **YOLOv8**, simpan di Google Drive sesuai path pada notebook, lalu jalankan semua sel.
+Buka [`Candi.ipynb`](https://github.com/Ika-byte/ArchiScan-Nusantara-Singhasari/blob/main/Candi.ipynb) di Google Colab, unduh dataset dari [Roboflow](https://universe.roboflow.com/datacandi/dataset-candi/dataset/35) dalam format **YOLOv8**, simpan di Google Drive sesuai path pada notebook, lalu jalankan semua sel.
 
 ---
 
