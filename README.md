@@ -69,13 +69,13 @@ Proyek ini dikerjakan sebagai bagian dari mata kuliah **Machine Learning A**, Pr
 
 | Aspek | Detail |
 |---|---|
-| 🎯 **Tugas** | Klasifikasi citra multi-kelas (3 kelas candi) |
-| 🧠 **Model** | ResNet50 dan InceptionV3 (transfer learning, backbone frozen) |
-| 📐 **Input** | Citra RGB 224 × 224 piksel |
-| 🗂️ **Dataset** | Roboflow Universe, 1.439 citra asli, menjadi 5.491 citra setelah augmentasi data latih |
-| 🏆 **Akurasi Test** | 100% (214 citra) untuk kedua model |
-| ⚙️ **Callback** | EarlyStopping, ReduceLROnPlateau, ModelCheckpoint |
-| 🌐 **Deployment** | Streamlit Cloud |
+|  **Tugas** | Klasifikasi citra multi-kelas (3 kelas candi) |
+|  **Model** | ResNet50 dan InceptionV3 (transfer learning, backbone frozen) |
+|  **Input** | Citra RGB 224 × 224 piksel |
+|  **Dataset** | Roboflow Universe, 1.439 citra asli, menjadi 5.491 citra setelah augmentasi data latih |
+|  **Akurasi Test** | 100% (214 citra) untuk kedua model |
+|  **Callback** | EarlyStopping, ReduceLROnPlateau, ModelCheckpoint |
+|  **Deployment** | Streamlit Cloud |
 
 ---
 
