@@ -141,7 +141,7 @@ Contoh hasil pada model ResNet50: foto diprediksi sebagai Candi Singosari dengan
 </p>
 <img width="739" height="372" alt="app_gradcam_zoom" src="https://github.com/user-attachments/assets/5c91d594-bc1c-4c16-90b7-b1fc293c0b45" />
 
-<p align="center"><sub>Kiri: foto masukan (224 × 224). Kanan: visualisasi Grad-CAM (ResNet50).</sub></p>
+<img width="2600" height="960" alt="dataset_distribution" src="https://github.com/user-attachments/assets/f641fd47-649d-40b6-82e4-36ed1f8bf0c2" />
 
 
 <br>
