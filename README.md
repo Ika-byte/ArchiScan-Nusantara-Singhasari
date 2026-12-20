@@ -1,3 +1,4 @@
+
 # 🏛️ ArchiScan Nusantara
 
 ### Identifikasi Arsitektur Candi dan Situs Bersejarah Nusantara: Heritage Landmark and Era Classification
@@ -228,7 +229,8 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 **Confusion matrix pada data test (214 citra):**
 
 | ResNet50 | InceptionV3 |
-|:---:|:---:|
+|![Uploading chart_resnet50.png…]()![Uploading chart_inceptionv3.png…]()
+|:---:|
 | <img src="03_Saved_Models_and_Charts/cm_resnet50.png" alt="Confusion Matrix ResNet50" width="420"> | <img src="03_Saved_Models_and_Charts/cm_inceptionv3.png" alt="Confusion Matrix InceptionV3" width="420"> |
 
 **Perbandingan *validation loss* per epoch (skala log):**
