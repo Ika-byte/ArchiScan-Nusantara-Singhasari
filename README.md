@@ -206,9 +206,8 @@ Data *validation* dan *test* **tidak diaugmentasi** agar evaluasi tetap murni.
 
 ### Data Distribution Visualization
 
-<p align="center">
-  <img src="dataset_distribution.png" alt="Distribusi Dataset" width="900">
-</p>
+<img width="2600" height="960" alt="dataset_distribution" src="https://github.com/user-attachments/assets/8e087caa-b92d-48e8-895d-8f4b444f48c0" />
+
 
 ### Class Imbalance Handling
 
