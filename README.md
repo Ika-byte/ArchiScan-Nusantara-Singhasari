@@ -129,9 +129,8 @@ Coba aplikasinya langsung tanpa instalasi:
 
 Contoh hasil pada model ResNet50: foto diprediksi sebagai Candi Singosari dengan keyakinan 99.34%.
 
-<p align="center">
-  <img src="app_02_hasil.png" alt="Hasil klasifikasi" width="900">
-</p>
+<img width="953" height="450" alt="app_02_hasil" src="https://github.com/user-attachments/assets/f2932178-49a4-470d-9587-b788142abf5c" />
+
 
 <br>
 
