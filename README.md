@@ -262,6 +262,7 @@ Evaluasi pada **data test (214 citra)** yang tidak pernah dilihat saat training:
 **Observasi:** *Validation accuracy* stabil di 1.0000 sepanjang training dan *train loss* menurun konsisten dari 0.0466 ke 0.0028. EarlyStopping menghentikan training di epoch 6 setelah *val loss* tidak membaik selama 4 epoch berturut-turut.
 
 #### InceptionV3
+<img width="1600" height="920" alt="val_loss_comparison" src="https://github.com/user-attachments/assets/c5f3f8e3-e15e-482d-a402-6ea9eb19d6ac" />
 
 <p align="center">
   <img src="03_Saved_Models_and_Charts/chart_inceptionv3.png" alt="InceptionV3 Accuracy and Loss" width="850">
