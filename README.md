@@ -143,6 +143,7 @@ Data *validation* dan *test* **tidak diaugmentasi** agar evaluasi tetap murni.
 
 ### Data Distribution Visualization
 <img width="953" height="408" alt="image" src="https://github.com/user-attachments/assets/fb60535f-0f95-412d-babc-1eb8bea732e5" />
+<img width="2600" height="960" alt="dataset_distribution" src="https://github.com/user-attachments/assets/abd4461b-186c-4371-83dc-8aada46a8aae" />
 
 <p align="center">
   <img src="03_Saved_Models_and_Charts/dataset_distribution.png" alt="Distribusi Dataset" width="900">
